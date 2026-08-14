@@ -1,0 +1,46 @@
+[project]
+name = "starred-manager"
+version = "0.1.0"
+description = "Local starred GitHub repos manager with tags, notes and search"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [
+    { name = "starred-manager contributors" }
+]
+keywords = ["github", "stars", "cli", "local-first", "productivity"]
+dependencies = [
+    "typer[all]>=0.12.0",
+    "rich>=13.7.0",
+    "httpx>=0.27.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.optional-dependencies]
+semantic = [
+    "sentence-transformers>=3.0.0",
+    "numpy>=1.26.0",
+]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.4.0",
+]
+
+[project.scripts]
+starred = "starred_manager.main:app"
+
+[project.urls]
+Homepage = "https://github.com/yourusername/starred-manager"
+Repository = "https://github.com/yourusername/starred-manager"
+Issues = "https://github.com/yourusername/starred-manager/issues"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/starred_manager"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
